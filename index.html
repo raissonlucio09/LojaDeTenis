@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PéNaRua — Loja de tênis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#">Pé<span>NaRua</span></a>
+  <input id="busca" type="text" placeholder="Buscar modelo...">
+  <button id="botao-carrinho">Carrinho (<span id="quantidade-carrinho">0</span>)</button>
+</header>
+
+<section class="banner">
+  <h1>Tênis pra correr, treinar e sair</h1>
+  <p>Modelos originais com troca grátis em até 30 dias.</p>
+</section>
+
+<nav class="categorias">
+  <button data-categoria="todos" class="ativo">Todos</button>
+  <button data-categoria="corrida">Corrida</button>
+  <button data-categoria="casual">Casual</button>
+  <button data-categoria="basquete">Basquete</button>
+</nav>
+
+<main id="produtos"></main>
+
+<aside id="carrinho" class="carrinho fechado">
+  <div class="carrinho-topo">
+    <h2>Seu carrinho</h2>
+    <button id="fechar-carrinho">✕</button>
+  </div>
+  <div id="itens-carrinho"></div>
+  <p class="total">Total: <strong id="total-carrinho">R$ 0,00</strong></p>
+  <button id="finalizar">Finalizar compra</button>
+</aside>
+
+<footer>© PéNaRua — projeto de estudo de Raisson Lúcio</footer>
+<script src="script.js"></script>
+</body>
+</html>
