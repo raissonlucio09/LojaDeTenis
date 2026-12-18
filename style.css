@@ -10,3 +10,16 @@ header { display:flex; align-items:center; gap:24px; padding:18px 6%; background
 .banner p { color:#52606d; font-size:18px; }
 .categorias { display:flex; gap:10px; justify-content:center; padding:26px 6% 6px; flex-wrap:wrap; }
 .categorias button { background:#fff; color:#1c2733; border:1px solid #cbd5e1; padding:10px 22px; border-radius:0; cursor:pointer; font-weight:bold; transition:.2s; }
+.categorias button.ativo, .categorias button:hover { background:#111827; border-color:#111827; color:#fff; }
+#produtos { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:22px; padding:30px 6% 60px; }
+.produto { background:#fff; border:1px solid #dde3e8; border-radius:0; padding:24px; transition:.2s; }
+.produto:hover { border-color:#111827; box-shadow:0 6px 18px rgba(17,24,39,.15); }
+.produto h3 { font-size:19px; margin-bottom:6px; }
+.produto .categoria { color:#7a8794; font-size:13px; text-transform:uppercase; margin-bottom:12px; }
+.produto .preco { color:#111827; font-size:24px; font-weight:bold; margin-bottom:16px; }
+.produto button { width:100%; background:#111827; color:#fff; border:none; padding:13px; border-radius:0; font-weight:bold; cursor:pointer; transition:.2s; }
+.produto button:hover { background:#000000; }
+.vazio { color:#7a8794; text-align:center; padding:30px 0; }
+footer { text-align:center; padding:26px; color:#7a8794; border-top:1px solid #dde3e8; background:#fff; }
+.produto .ano { color:#7a8794; font-size:14px; margin-bottom:12px; }
+.sem-foto { height:160px; background:#eef2f7; border:1px dashed #cbd5e1; display:flex; align-items:center; justify-content:center; color:#7a8794; font-weight:bold; margin-bottom:16px; text-align:center; padding:16px; }
