@@ -19,6 +19,17 @@ header { display:flex; align-items:center; gap:24px; padding:18px 6%; background
 .produto .preco { color:#111827; font-size:24px; font-weight:bold; margin-bottom:16px; }
 .produto button { width:100%; background:#111827; color:#fff; border:none; padding:13px; border-radius:0; font-weight:bold; cursor:pointer; transition:.2s; }
 .produto button:hover { background:#000000; }
+.carrinho { position:fixed; top:0; right:0; width:360px; max-width:90vw; height:100vh; background:#fff; border-left:1px solid #dde3e8; padding:24px; z-index:20; transition:.35s; display:flex; flex-direction:column; }
+.carrinho.fechado { transform:translateX(105%); }
+.carrinho-topo { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+#fechar-carrinho { background:none; border:none; color:#1c2733; font-size:20px; cursor:pointer; }
+#itens-carrinho { flex:1; overflow-y:auto; }
+.item-carrinho { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid #eef1f4; }
+.item-carrinho small { color:#7a8794; display:block; margin-top:3px; }
+.item-carrinho button { background:#fff; border:1px solid #cbd5e1; color:#1c2733; width:28px; height:28px; border-radius:0; cursor:pointer; }
+.total { font-size:20px; padding:18px 0; }
+.total strong { color:#111827; }
+#finalizar { background:#16a34a; color:#fff; border:none; padding:16px; border-radius:0; font-size:16px; font-weight:bold; cursor:pointer; }
 .vazio { color:#7a8794; text-align:center; padding:30px 0; }
 footer { text-align:center; padding:26px; color:#7a8794; border-top:1px solid #dde3e8; background:#fff; }
 .produto .ano { color:#7a8794; font-size:14px; margin-bottom:12px; }
