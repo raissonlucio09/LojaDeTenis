@@ -10,29 +10,53 @@ const produtos = [
   { id: 8, nome: "Retro Wave 84", categoria: "casual", preco: 429.90 },
 ];
 
+let categoriaAtual = "todos";
+
 const areaProdutos = document.getElementById("produtos");
+const campoBusca = document.getElementById("busca");
 
 function formatarPreco(valor) {
   return "R$ " + valor.toFixed(2).replace(".", ",");
 }
 
-// Mostra os tênis na tela, um cartão para cada um
+// Mostra os tênis na tela, respeitando a busca e a categoria escolhida
 function mostrarProdutos() {
+  const busca = campoBusca.value.toLowerCase();
   areaProdutos.innerHTML = "";
 
-  produtos.forEach((produto) => {
-    const cartao = document.createElement("article");
-    cartao.className = "produto";
-    cartao.innerHTML = `
-      <div class="sem-foto">${produto.nome}</div>
-      <h3>${produto.nome}</h3>
-      <p class="categoria">${produto.categoria}</p>
-      <p class="ano">Tamanhos 34 ao 44</p>
-      <p class="preco">${formatarPreco(produto.preco)}</p>
-      <button>Adicionar ao carrinho</button>
-    `;
-    areaProdutos.appendChild(cartao);
-  });
+  produtos
+    .filter((produto) => categoriaAtual === "todos" || produto.categoria === categoriaAtual)
+    .filter((produto) => produto.nome.toLowerCase().includes(busca))
+    .forEach((produto) => {
+      const cartao = document.createElement("article");
+      cartao.className = "produto";
+      cartao.innerHTML = `
+        <div class="sem-foto">${produto.nome}</div>
+        <h3>${produto.nome}</h3>
+        <p class="categoria">${produto.categoria}</p>
+        <p class="ano">Tamanhos 34 ao 44</p>
+        <p class="preco">${formatarPreco(produto.preco)}</p>
+        <button>Adicionar ao carrinho</button>
+      `;
+      areaProdutos.appendChild(cartao);
+    });
+
+  if (areaProdutos.innerHTML === "") {
+    areaProdutos.innerHTML = "<p class='vazio'>Nenhum tênis encontrado.</p>";
+  }
 }
+
+// Botões de categoria: Todos, Corrida, Casual e Basquete
+document.querySelectorAll(".categorias button").forEach((botao) => {
+  botao.addEventListener("click", () => {
+    document.querySelectorAll(".categorias button").forEach((b) => b.classList.remove("ativo"));
+    botao.classList.add("ativo");
+    categoriaAtual = botao.dataset.categoria;
+    mostrarProdutos();
+  });
+});
+
+// Busca enquanto digita
+campoBusca.addEventListener("input", mostrarProdutos);
 
 mostrarProdutos();
