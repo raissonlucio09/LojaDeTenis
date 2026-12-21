@@ -12,8 +12,24 @@ const produtos = [
 
 let categoriaAtual = "todos";
 
+// Carrinho: guarda os tênis que a pessoa adicionou
+const carrinho = [];
+
 const areaProdutos = document.getElementById("produtos");
 const campoBusca = document.getElementById("busca");
+const quantidadeCarrinho = document.getElementById("quantidade-carrinho");
+
+// Coloca um tênis no carrinho e atualiza o número no topo da loja
+function adicionarAoCarrinho(produto, botao) {
+  carrinho.push(produto);
+  quantidadeCarrinho.textContent = carrinho.length;
+
+  // Aviso rápido no próprio botão, depois volta ao texto normal
+  botao.textContent = "Adicionado ✓";
+  setTimeout(() => {
+    botao.textContent = "Adicionar ao carrinho";
+  }, 1200);
+}
 
 function formatarPreco(valor) {
   return "R$ " + valor.toFixed(2).replace(".", ",");
@@ -38,6 +54,10 @@ function mostrarProdutos() {
         <p class="preco">${formatarPreco(produto.preco)}</p>
         <button>Adicionar ao carrinho</button>
       `;
+
+      const botao = cartao.querySelector("button");
+      botao.addEventListener("click", () => adicionarAoCarrinho(produto, botao));
+
       areaProdutos.appendChild(cartao);
     });
 
