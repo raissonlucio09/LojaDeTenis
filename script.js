@@ -18,21 +18,57 @@ const carrinho = [];
 const areaProdutos = document.getElementById("produtos");
 const campoBusca = document.getElementById("busca");
 const quantidadeCarrinho = document.getElementById("quantidade-carrinho");
+const lateralCarrinho = document.getElementById("carrinho");
+const itensCarrinho = document.getElementById("itens-carrinho");
+const totalCarrinho = document.getElementById("total-carrinho");
+
+function formatarPreco(valor) {
+  return "R$ " + valor.toFixed(2).replace(".", ",");
+}
+
+// Mostra os itens na lateral do carrinho e soma o total
+function atualizarCarrinho() {
+  quantidadeCarrinho.textContent = carrinho.length;
+  itensCarrinho.innerHTML = "";
+
+  if (carrinho.length === 0) {
+    itensCarrinho.innerHTML = "<p class='vazio'>Seu carrinho está vazio.</p>";
+  }
+
+  carrinho.forEach((produto, posicao) => {
+    const item = document.createElement("div");
+    item.className = "item-carrinho";
+    item.innerHTML = `
+      <div>
+        <strong>${produto.nome}</strong>
+        <small>${formatarPreco(produto.preco)}</small>
+      </div>
+      <button title="Remover">✕</button>
+    `;
+
+    // O ✕ tira só esse item do carrinho
+    item.querySelector("button").addEventListener("click", () => {
+      carrinho.splice(posicao, 1);
+      atualizarCarrinho();
+    });
+
+    itensCarrinho.appendChild(item);
+  });
+
+  const total = carrinho.reduce((soma, produto) => soma + produto.preco, 0);
+  totalCarrinho.textContent = formatarPreco(total);
+}
 
 // Coloca um tênis no carrinho e atualiza o número no topo da loja
 function adicionarAoCarrinho(produto, botao) {
   carrinho.push(produto);
-  quantidadeCarrinho.textContent = carrinho.length;
+  atualizarCarrinho();
 
   // Aviso rápido no próprio botão, depois volta ao texto normal
   botao.textContent = "Adicionado ✓";
   setTimeout(() => {
     botao.textContent = "Adicionar ao carrinho";
   }, 1200);
-}
-
-function formatarPreco(valor) {
-  return "R$ " + valor.toFixed(2).replace(".", ",");
 }
 
 // Mostra os tênis na tela, respeitando a busca e a categoria escolhida
@@ -79,4 +115,25 @@ document.querySelectorAll(".categorias button").forEach((botao) => {
 // Busca enquanto digita
 campoBusca.addEventListener("input", mostrarProdutos);
 
+// Abre e fecha a lateral do carrinho
+document.getElementById("botao-carrinho").addEventListener("click", () => {
+  lateralCarrinho.classList.remove("fechado");
+});
+document.getElementById("fechar-carrinho").addEventListener("click", () => {
+  lateralCarrinho.classList.add("fechado");
+});
+
+// Finalizar: avisa, esvazia o carrinho e fecha a lateral
+document.getElementById("finalizar").addEventListener("click", () => {
+  if (carrinho.length === 0) {
+    alert("Seu carrinho está vazio.");
+    return;
+  }
+  alert("Compra finalizada! Obrigado por comprar na PéNaRua.");
+  carrinho.length = 0;
+  atualizarCarrinho();
+  lateralCarrinho.classList.add("fechado");
+});
+
 mostrarProdutos();
+atualizarCarrinho();
