@@ -17,6 +17,8 @@ Finalizar compra esvazia o carrinho
 
 
 
+
+
 Para rodar é só abrir o index.html no navegador. Não precisa instalar nada.
 
 
